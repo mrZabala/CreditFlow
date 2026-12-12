@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CreditFlow.Common/CreditFlow.Common.csproj" />
+  <Project Path="CreditFlow.DataAccess/CreditFlow.DataAccess.csproj" />
+  <Project Path="CreditFLow.Domain/CreditFLow.Domain.csproj" />
+  <Project Path="CreditFlow.Service/CreditFlow.BussinesLogic.csproj" />
+  <Project Path="CreditFlow/CreditFlow.csproj" />
+</Solution>

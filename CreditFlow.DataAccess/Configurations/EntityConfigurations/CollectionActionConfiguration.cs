@@ -1,0 +1,18 @@
+using CreditFLow.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace CreditFlow.DataAccess.Configurations.EntityConfigurations
+{
+    public class CollectionActionConfiguration : IEntityTypeConfiguration<CollectionAction>
+    {
+        public void Configure(EntityTypeBuilder<CollectionAction> builder)
+        {
+            builder.ToTable("CollectionActions");
+            builder.HasKey(x => x.Id);
+            builder.Property(x => x.Notes).HasMaxLength(1000);
+            builder.Property(x => x.PromisedAmount).HasPrecision(18, 2);
+            builder.HasOne(x => x.Loan).WithMany().HasForeignKey(x => x.LoanId).OnDelete(DeleteBehavior.Restrict);
+        }
+    }
+}

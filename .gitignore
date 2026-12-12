@@ -1,0 +1,37 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio and IDE state
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# Test results and coverage
+TestResults/
+*.trx
+coverage/
+.coverage
+
+# NuGet and generated tooling files
+*.nupkg
+*.snupkg
+packages/
+
+# Local development settings and secrets
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log

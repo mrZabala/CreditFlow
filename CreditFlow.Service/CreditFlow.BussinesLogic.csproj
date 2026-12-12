@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CreditFlow.Common\CreditFlow.Common.csproj" />
+    <ProjectReference Include="..\CreditFLow.Domain\CreditFLow.Domain.csproj" />
+    <ProjectReference Include="..\CreditFlow.DataAccess\CreditFlow.DataAccess.csproj" />
+  </ItemGroup>
+
+</Project>
