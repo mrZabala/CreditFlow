@@ -1,6 +1,6 @@
 using AutoMapper;
 using CreditFlow.BussinesLogic.Dtos.Auth;
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities.Auth;
 namespace CreditFlow.BussinesLogic.Profiles
 {
     public class AuthProfile : Profile

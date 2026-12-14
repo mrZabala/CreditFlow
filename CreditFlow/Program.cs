@@ -47,6 +47,10 @@ try
             In = ParameterLocation.Header,
             Description = "Introduzca el token JWT con el formato: Bearer {token}."
         });
+        options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
     });
 
     // 3. Inyección de Dependencias (Repositorios, Servicios, AutoMapper, DbContext)

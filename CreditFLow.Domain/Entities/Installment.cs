@@ -1,7 +1,7 @@
 using System;
 using CreditFlow.Common.Enums;
 
-namespace CreditFLow.Domain.Entities
+namespace CreditFlow.Domain.Entities
 {
     public class Installment : BaseEntity
     {

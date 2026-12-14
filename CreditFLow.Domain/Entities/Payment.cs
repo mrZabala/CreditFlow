@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using CreditFlow.Common.Enums;
 
-namespace CreditFLow.Domain.Entities
+namespace CreditFlow.Domain.Entities
 {
     public class Payment : BaseEntity
     {

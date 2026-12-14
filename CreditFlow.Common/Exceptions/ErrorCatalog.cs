@@ -15,6 +15,8 @@ namespace CreditFlow.Common.Exceptions
                     return new BusinessException(code, "El usuario está inactivo o bloqueado.", HttpStatusCode.Forbidden);
                 case ErrorCodes.EmailOrUsernameAlreadyRegistered:
                     return new BusinessException(code, "El email o username ya está registrado.", HttpStatusCode.Conflict);
+                case ErrorCodes.RoleNotFound:
+                    return new BusinessException(code, "No se encontró el rol solicitado.", HttpStatusCode.NotFound);
                 case ErrorCodes.ClientNotFound:
                     return new BusinessException(code, string.Format("No se encontró el cliente con ID {0}.", args), HttpStatusCode.NotFound);
                 case ErrorCodes.ClientDocumentAlreadyExists:

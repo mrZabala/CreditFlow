@@ -1,4 +1,4 @@
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -8,7 +8,7 @@ namespace CreditFlow.DataAccess.Configurations.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<Loan> builder)
         {
-            builder.ToTable("Loans");
+            builder.ToTable("Loans", "lending");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.LoanNumber).IsRequired().HasMaxLength(30);
             builder.HasIndex(x => x.LoanNumber).IsUnique();

@@ -1,6 +1,6 @@
 ﻿using CreditFlow.Common.Models.Base;
-using CreditFLow.Domain.Entities;
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities;
+using CreditFlow.Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 
 namespace CreditFlow.DataAccess
@@ -48,6 +48,7 @@ namespace CreditFlow.DataAccess
                 {
                     entry.Entity.CreationDate = entry.Entity.CreationDate == default(DateTime) ? now : entry.Entity.CreationDate;
                     entry.Entity.CreateBy = string.IsNullOrWhiteSpace(entry.Entity.CreateBy) ? CurrentUserName : entry.Entity.CreateBy;
+                    entry.Entity.ModifiedBy = string.IsNullOrWhiteSpace(entry.Entity.ModifiedBy) ? CurrentUserName : entry.Entity.ModifiedBy;
                 }
                 if (entry.State == EntityState.Modified)
                 {

@@ -1,4 +1,4 @@
-namespace CreditFLow.Domain.Entities
+namespace CreditFlow.Domain.Entities
 {
     public class LoanProduct : BaseEntity
     {

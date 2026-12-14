@@ -1,4 +1,4 @@
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -8,7 +8,7 @@ namespace CreditFlow.DataAccess.Configurations.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<PaymentAllocation> builder)
         {
-            builder.ToTable("PaymentAllocations");
+            builder.ToTable("PaymentAllocations", "billing");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.AppliedToLateFee).HasPrecision(18, 2);
             builder.Property(x => x.AppliedToInterest).HasPrecision(18, 2);

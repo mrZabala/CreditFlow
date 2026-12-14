@@ -1,6 +1,6 @@
 using AutoMapper;
 using CreditFlow.BussinesLogic.Dtos.Clients;
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 namespace CreditFlow.BussinesLogic.Profiles
 {
     public class ClientProfile : Profile 

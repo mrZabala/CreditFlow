@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using CreditFlow.Common.Helpers;
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 
 namespace CreditFlow.DataAccess
@@ -16,8 +16,14 @@ namespace CreditFlow.DataAccess
             var roleNames = new[] { "Admin", "Analyst", "Collector" };
             foreach (var roleName in roleNames)
             {
-                if (!await context.Roles.AnyAsync(x => x.Name == roleName, cancellationToken))
+                var role = await context.Roles.FirstOrDefaultAsync(x => x.Name == roleName, cancellationToken);
+                if (role == null)
                     context.Roles.Add(new Role { Name = roleName, Description = "Rol predeterminado de CreditFlow" });
+                else if (role.IsDeleted)
+                {
+                    role.IsDeleted = false;
+                    role.Active = true;
+                }
             }
             await context.SaveChangesAsync(cancellationToken);
             if (string.IsNullOrWhiteSpace(adminPassword)) return;

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,13 +16,20 @@ namespace CreditFlow.Controllers
         private readonly IAuthService _authService;
         public AuthController(IAuthService authService) { _authService = authService; }
 
+        [HttpGet("roles")]
+        [AllowAnonymous]
+        public Task<IReadOnlyList<RoleResponseDto>> Roles(CancellationToken cancellationToken)
+            => _authService.GetRolesAsync(cancellationToken);
+
         [HttpPost("register")]
         [AllowAnonymous]
-        public Task<AuthResponseDto> Register(RegisterUserDto request, CancellationToken cancellationToken) => _authService.RegisterAsync(request, cancellationToken);
+        public Task<AuthResponseDto> Register(RegisterUserDto request, CancellationToken cancellationToken)
+            => _authService.RegisterAsync(request, cancellationToken);
 
         [HttpPost("login")]
         [AllowAnonymous]
-        public Task<AuthResponseDto> Login(LoginRequestDto request, CancellationToken cancellationToken) => _authService.LoginAsync(request, cancellationToken);
+        public Task<AuthResponseDto> Login(LoginRequestDto request, CancellationToken cancellationToken) 
+            => _authService.LoginAsync(request, cancellationToken);
 
         [HttpGet("me")]
         [Authorize]

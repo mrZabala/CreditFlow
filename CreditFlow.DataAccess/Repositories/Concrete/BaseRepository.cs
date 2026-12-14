@@ -1,5 +1,5 @@
 using CreditFlow.DataAccess.Repositories.Abstract;
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CreditFlow.DataAccess.Repositories.Concrete
@@ -15,11 +15,17 @@ namespace CreditFlow.DataAccess.Repositories.Concrete
             Set = context.Set<TEntity>();
         }
 
-        public Task<TEntity> GetByIdAsync(int id, CancellationToken cancellationToken = default) => Set.FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
-        public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default) => await Set.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
-        public Task AddAsync(TEntity entity, CancellationToken cancellationToken = default) => Set.AddAsync(entity, cancellationToken).AsTask();
-        public void Update(TEntity entity) => Set.Update(entity);
-        public void Delete(TEntity entity) { entity.IsDeleted = true; Set.Update(entity); }
-        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => Context.SaveChangesAsync(cancellationToken);
+        public virtual Task<TEntity> GetByIdAsync(int id, CancellationToken cancellationToken = default) 
+            => Set.FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default) 
+            => await Set.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
+        public Task AddAsync(TEntity entity, CancellationToken cancellationToken = default) 
+            => Set.AddAsync(entity, cancellationToken).AsTask();
+        public void Update(TEntity entity) 
+            => Set.Update(entity);
+        public void Delete(TEntity entity) 
+        { entity.IsDeleted = true; Set.Update(entity); }
+        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) 
+            => Context.SaveChangesAsync(cancellationToken);
     }
 }

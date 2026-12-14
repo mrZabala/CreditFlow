@@ -1,4 +1,4 @@
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -8,7 +8,7 @@ namespace CreditFlow.DataAccess.Configurations.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<Installment> builder)
         {
-            builder.ToTable("Installments");
+            builder.ToTable("Installments", "lending");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.PrincipalAmount).HasPrecision(18, 2);
             builder.Property(x => x.InterestAmount).HasPrecision(18, 2);

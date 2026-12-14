@@ -1,4 +1,3 @@
-using System;
 using AutoMapper;
 using CreditFlow.BussinesLogic.Helpers;
 using CreditFlow.BussinesLogic.Profiles;
@@ -21,7 +20,12 @@ namespace CreditFlow.BussinesLogic.Configurations.DependencyInjection
             services.AddDbContext<CreditFlowDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("CreditFlow")));
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IRoleRepository, RoleRepository>();
+            services.AddScoped<IClienteRepository, ClientRepository>();
             services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IClientService, ClientService>();
+            services.AddScoped<ILoanProductRepository, LoanProductRepository>();
+            services.AddScoped<ILoanProductService, LoanProductService>();
+
             var mapperConfiguration = new MapperConfigurationExpression();
             mapperConfiguration.AddMaps(typeof(AuthProfile).Assembly);
             services.AddSingleton(new MapperConfiguration(mapperConfiguration, NullLoggerFactory.Instance).CreateMapper());

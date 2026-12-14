@@ -1,6 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities.Auth;
 
 namespace CreditFlow.DataAccess.Repositories.Abstract
 {

@@ -1,6 +1,6 @@
 using CreditFlow.Common.Enums;
 
-namespace CreditFLow.Domain.Entities
+namespace CreditFlow.Domain.Entities
 {
     public class Client : BaseEntity
     {

@@ -1,4 +1,4 @@
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -8,7 +8,7 @@ namespace CreditFlow.DataAccess.Configurations.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            builder.ToTable("Users");
+            builder.ToTable("Users", "auth");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.FullName).IsRequired().HasMaxLength(150);
             builder.Property(x => x.Username).IsRequired().HasMaxLength(50);

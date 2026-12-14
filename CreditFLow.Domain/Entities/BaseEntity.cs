@@ -1,8 +1,7 @@
 using CreditFlow.Common.Models.Base;
-using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace CreditFLow.Domain.Entities
+namespace CreditFlow.Domain.Entities
 {
     public abstract class BaseEntity : IAuditableEntity
     {

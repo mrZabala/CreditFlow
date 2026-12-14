@@ -1,6 +1,4 @@
-using System;
-
-namespace CreditFLow.Domain.Entities.Auth
+namespace CreditFlow.Domain.Entities.Auth
 {
     public class User : BaseEntity
     {

@@ -6,7 +6,9 @@ using CreditFlow.Common.Constants;
 using CreditFlow.Common.Exceptions;
 using CreditFlow.Common.Helpers;
 using CreditFlow.DataAccess.Repositories.Abstract;
-using CreditFLow.Domain.Entities.Auth;
+using CreditFlow.Domain.Entities.Auth;
+using System.Collections.Generic;
+using System.Linq;
 namespace CreditFlow.BussinesLogic.Services.Concrete
 {
     public class AuthService : IAuthService
@@ -27,6 +29,17 @@ namespace CreditFlow.BussinesLogic.Services.Concrete
             _mapper = mapper;
             _tokens = tokens;
         }
+        public async Task<IReadOnlyList<RoleResponseDto>> GetRolesAsync(CancellationToken cancellationToken = default)
+        {
+            var roles = await _roles.GetAllAsync(cancellationToken);
+            return roles.Select(role => new RoleResponseDto
+            {
+                Id = role.Id,
+                Name = role.Name,
+                Description = role.Description
+            }).ToList();
+        }
+
         public async Task<AuthResponseDto> RegisterAsync(RegisterUserDto request, CancellationToken cancellationToken = default)
         {
             if (await _users.ExistsByEmailOrUsernameAsync(request.Email, request.Username, cancellationToken))
@@ -35,7 +48,7 @@ namespace CreditFlow.BussinesLogic.Services.Concrete
             var role = await _roles.GetByIdAsync(request.RoleId, cancellationToken);
 
             if (role == null)
-                throw ErrorCatalog.Create(ErrorCodes.UserInactiveOrBlocked);
+                throw ErrorCatalog.Create(ErrorCodes.RoleNotFound);
 
             var user = _mapper.Map<User>(request);
             user.PasswordHash = PasswordHasher.Hash(request.Password);

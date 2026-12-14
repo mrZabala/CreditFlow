@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using CreditFLow.Domain.Entities;
+using CreditFlow.Domain.Entities;
 
 namespace CreditFlow.DataAccess.Repositories.Abstract
 {

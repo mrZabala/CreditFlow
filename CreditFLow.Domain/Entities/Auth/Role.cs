@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-
-namespace CreditFLow.Domain.Entities.Auth
+namespace CreditFlow.Domain.Entities.Auth
 {
     public class Role : BaseEntity
     {

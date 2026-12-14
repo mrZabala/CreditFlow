@@ -22,7 +22,7 @@ namespace CreditFlow.DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Auth.Role", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Auth.Role", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,10 +65,10 @@ namespace CreditFlow.DataAccess.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles", "auth");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Auth.User", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Auth.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -132,10 +132,10 @@ namespace CreditFlow.DataAccess.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users", "auth");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Client", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Client", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -200,10 +200,10 @@ namespace CreditFlow.DataAccess.Migrations
                     b.HasIndex("DocumentNumber")
                         .IsUnique();
 
-                    b.ToTable("Clients", (string)null);
+                    b.ToTable("Clients", "crm");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.CollectionAction", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.CollectionAction", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -259,10 +259,10 @@ namespace CreditFlow.DataAccess.Migrations
 
                     b.HasIndex("LoanId");
 
-                    b.ToTable("CollectionActions", (string)null);
+                    b.ToTable("CollectionActions", "billing");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Installment", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Installment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -329,10 +329,10 @@ namespace CreditFlow.DataAccess.Migrations
 
                     b.HasIndex("LoanId");
 
-                    b.ToTable("Installments", (string)null);
+                    b.ToTable("Installments", "lending");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Loan", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Loan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -412,10 +412,10 @@ namespace CreditFlow.DataAccess.Migrations
 
                     b.HasIndex("LoanProductId");
 
-                    b.ToTable("Loans", (string)null);
+                    b.ToTable("Loans", "lending");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.LoanProduct", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.LoanProduct", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -464,7 +464,7 @@ namespace CreditFlow.DataAccess.Migrations
                     b.ToTable("LoanProducts");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Payment", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Payment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -522,10 +522,10 @@ namespace CreditFlow.DataAccess.Migrations
                     b.HasIndex("ReceiptNumber")
                         .IsUnique();
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments", "billing");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.PaymentAllocation", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.PaymentAllocation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -577,12 +577,12 @@ namespace CreditFlow.DataAccess.Migrations
 
                     b.HasIndex("PaymentId");
 
-                    b.ToTable("PaymentAllocations", (string)null);
+                    b.ToTable("PaymentAllocations", "billing");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Auth.User", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Auth.User", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Auth.Role", "Role")
+                    b.HasOne("CreditFlow.Domain.Entities.Auth.Role", "Role")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -591,9 +591,9 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("Role");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.CollectionAction", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.CollectionAction", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Loan", "Loan")
+                    b.HasOne("CreditFlow.Domain.Entities.Loan", "Loan")
                         .WithMany()
                         .HasForeignKey("LoanId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -602,9 +602,9 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("Loan");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Installment", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Installment", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Loan", "Loan")
+                    b.HasOne("CreditFlow.Domain.Entities.Loan", "Loan")
                         .WithMany("Installments")
                         .HasForeignKey("LoanId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -613,15 +613,15 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("Loan");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Loan", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Loan", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Client", "Client")
+                    b.HasOne("CreditFlow.Domain.Entities.Client", "Client")
                         .WithMany()
                         .HasForeignKey("ClientId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("CreditFLow.Domain.Entities.LoanProduct", "LoanProduct")
+                    b.HasOne("CreditFlow.Domain.Entities.LoanProduct", "LoanProduct")
                         .WithMany()
                         .HasForeignKey("LoanProductId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -632,9 +632,9 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("LoanProduct");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Payment", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Payment", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Loan", "Loan")
+                    b.HasOne("CreditFlow.Domain.Entities.Loan", "Loan")
                         .WithMany()
                         .HasForeignKey("LoanId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -643,15 +643,15 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("Loan");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.PaymentAllocation", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.PaymentAllocation", b =>
                 {
-                    b.HasOne("CreditFLow.Domain.Entities.Installment", "Installment")
+                    b.HasOne("CreditFlow.Domain.Entities.Installment", "Installment")
                         .WithMany()
                         .HasForeignKey("InstallmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("CreditFLow.Domain.Entities.Payment", "Payment")
+                    b.HasOne("CreditFlow.Domain.Entities.Payment", "Payment")
                         .WithMany("Allocations")
                         .HasForeignKey("PaymentId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -662,17 +662,17 @@ namespace CreditFlow.DataAccess.Migrations
                     b.Navigation("Payment");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Auth.Role", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Auth.Role", b =>
                 {
                     b.Navigation("Users");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Loan", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Loan", b =>
                 {
                     b.Navigation("Installments");
                 });
 
-            modelBuilder.Entity("CreditFLow.Domain.Entities.Payment", b =>
+            modelBuilder.Entity("CreditFlow.Domain.Entities.Payment", b =>
                 {
                     b.Navigation("Allocations");
                 });
